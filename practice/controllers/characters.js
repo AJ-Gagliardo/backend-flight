@@ -1,0 +1,23 @@
+const { characters, createId } = require("../data/characters");
+
+function listCharacters(req, res) {
+  const minHp = req.query.minHp;
+  const result = minHp === undefined ? characters :
+    characters.filter(c => c.hp >= Number(minHp));
+  res.json(result);
+}
+function getCharacter(req, res) {
+  const target = characters.find(c => c.id === Number(req.params.id));
+  if (!target) return res.status(404).json({ error: "Character not found" });
+  res.json(target);
+}
+function createCharacter(req, res) {
+  const { name, hp } = req.body ?? {};
+  if (typeof name !== "string" || !name.trim() || !Number.isInteger(hp)) {
+    return res.status(400).json({ error: "Valid name and integer hp required" });
+  }
+  const character = { id: createId(), name: name.trim(), hp };
+  characters.push(character);
+  res.status(201).json(character);
+}
+module.exports = { listCharacters, getCharacter, createCharacter };

@@ -1,0 +1,1 @@
+{"name":"backend-flight","version":"1.0.0","private":true,"type":"commonjs","scripts":{"start":"node --env-file=.env practice/server.js","test":"node --test practice/test/*.test.js"},"dependencies":{"express":"^5.0.0","pg":"^8.0.0","bcryptjs":"^3.0.0","jsonwebtoken":"^9.0.0"},"devDependencies":{"supertest":"^7.0.0"}}
