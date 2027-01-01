@@ -19,3 +19,40 @@ function validatePatch(body) {
   }
   return result;
 }
+
+/// exercise
+
+function validateProfile(body) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return "object required";
+  }
+  const keys = Object.keys(body);
+
+  if (keys.length === 0) {
+    return "empty patch";
+  }
+  if (keys.some((key) => !["nickname", "level"].includes(key))) {
+    return "unkown field";
+  }
+
+  const result = {};
+
+  if (Object.hasOwn(body, "nickname")) {
+    if (typeof body.nickname !== "string" || !body.nickname.trim()) {
+      return "invalid nickname";
+    }
+    result.nickname = body.nickname.trim();
+  }
+
+  if (Object.hasOwn(body, "level")) {
+    if (!Number.isInteger(body.level) || body.level < 0) return "Invalid Level";
+    result.level = body.level;
+  }
+  return result;
+}
+
+console.log(validateProfile({ nickname: "luckyman", level: 21 }));
+console.log(validateProfile({ nickname: "  luckyman   ", level: 25 }));
+console.log(validateProfile({ nickname: "luckyman" }));
+console.log(validateProfile({ level: 21 }));
+console.log(validateProfile({ nickname: "  luckyman   ", level: -2 }));
